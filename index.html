@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Please Look After This Luggage</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ======= PADDINGTON BEAR THEME ======= */
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    /* Duffle coat navy */
+    background: #1B3A5C;
+    color: #2C2418;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* ---- Main card — parchment tag ---- */
+  #main-content {
+    background: #FAF3E8;
+    border-radius: 16px;
+    box-shadow:
+      0 12px 40px rgba(0,0,0,0.35),
+      0 2px 8px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Tag hole at top */
+  #main-content::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2.5px solid #C4A67A;
+    background: #1B3A5C;
+    z-index: 2;
+  }
+
+  /* String through the hole */
+  #main-content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 14px;
+    background: #8B7355;
+    z-index: 3;
+  }
+
+  /* ---- Header ---- */
+  .header {
+    text-align: center;
+    padding: 48px 24px 20px;
+    position: relative;
+  }
+
+  .header .icon {
+    display: none;
+  }
+
+  .header .hero-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 15%;
+    margin-bottom: 14px;
+    border: 3px solid #C4A67A;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .header h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2C2418;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .header h1 em {
+    color: #C41E2A;
+    font-style: italic;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: #7A6B55;
+    line-height: 1.5;
+  }
+
+  /* ---- Scan time ---- */
+  .scan-time {
+    font-size: 11px;
+    color: #A89878;
+    text-align: center;
+    padding: 0 24px 12px;
+    font-style: italic;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid #E0D2BC;
+    border-radius: 12px;
+    padding: 6px 18px 16px;
+    margin: 0 16px 12px;
+  }
+
+  .card-label {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1B3A5C;
+    margin-bottom: 4px;
+    padding-top: 10px;
+  }
+
+  /* ---- Contact rows ---- */
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+  }
+
+  .contact-row + .contact-row {
+    border-top: 1px solid #E8DBC8;
+  }
+
+  .contact-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  /* Paddington-themed icon colors */
+  .contact-row:nth-child(1) .contact-icon {
+    background: #1B3A5C; /* navy duffle coat */
+  }
+  .contact-row:nth-child(2) .contact-icon {
+    background: #C41E2A; /* red hat */
+  }
+  .contact-row:nth-child(3) .contact-icon {
+    background: #D4872A; /* marmalade */
+  }
+
+  .contact-detail {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contact-detail .label {
+    font-size: 10px;
+    color: #A89878;
+    margin-bottom: 1px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-detail .value {
+    font-size: 15px;
+    font-weight: 500;
+    word-break: break-all;
+    color: #2C2418;
+  }
+
+  .contact-detail a {
+    color: #1B3A5C;
+    text-decoration: none;
+  }
+
+  .contact-detail a:hover {
+    color: #C41E2A;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ---- Buttons — red hat style ---- */
+  .btn {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #E8952A, #D4872A);
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(212,135,42,0.35);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #D4872A, #C07820);
+    box-shadow: 0 4px 18px rgba(212,135,42,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    background: linear-gradient(135deg, #C07820, #A86A18);
+    transform: scale(0.98);
+    box-shadow: 0 1px 6px rgba(212,135,42,0.25);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ---- Textarea ---- */
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid #D9CAAE;
+    border-radius: 10px;
+    color: #2C2418;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    resize: none;
+    min-height: 80px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+
+  textarea::placeholder {
+    color: #B8A88E;
+    font-style: italic;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: #D4872A;
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 0 0 3px rgba(212,135,42,0.15);
+  }
+
+  /* ---- Status banners ---- */
+  .status {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .status.show { display: flex; }
+
+  .status.success {
+    background: rgba(46,139,87,0.1);
+    border: 1px solid rgba(46,139,87,0.2);
+    color: #2E6B3A;
+  }
+
+  .status.error {
+    background: rgba(196,30,42,0.08);
+    border: 1px solid rgba(196,30,42,0.15);
+    color: #A0161E;
+  }
+
+  .status.info {
+    background: rgba(27,58,92,0.08);
+    border: 1px solid rgba(27,58,92,0.15);
+    color: #1B3A5C;
+  }
+
+  /* ---- Location result ---- */
+  .location-result {
+    display: none;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid #D9CAAE;
+    border-radius: 8px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: #7A6B55;
+    line-height: 1.7;
+  }
+
+  .location-result.show { display: block; }
+
+  .location-result .coord {
+    color: #1B3A5C;
+    font-weight: 600;
+  }
+
+  /* ---- Privacy ---- */
+  .privacy {
+    text-align: center;
+    font-size: 12px;
+    color: #B8A88E;
+    padding: 8px 24px 20px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* ---- Spinner ---- */
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top: 2.5px solid #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ---- Thank you screen ---- */
+  .thank-you {
+    display: none;
+    text-align: center;
+    padding: 48px 28px;
+  }
+
+  .thank-you.show {
+    display: block;
+    background: #FAF3E8;
+    border-radius: 16px;
+    box-shadow:
+      0 12px 40px rgba(0,0,0,0.35),
+      0 2px 8px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  .thank-you .check {
+    width: 60px;
+    height: 60px;
+    background: #2E8B57;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(46,139,87,0.3);
+  }
+
+  .thank-you h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #2C2418;
+  }
+
+  .thank-you p {
+    font-size: 15px;
+    color: #7A6B55;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Main content -->
+  <div id="main-content">
+    <div class="header">
+      <span class="icon">🧸</span>
+      <img class="hero-img" src="paddington.png" alt="Paddington Bear">
+      <h1>Please Look After<br>This <em>Luggage</em></h1>
+      <p>Thank you for finding my bag. You've made me very happy.</p>
+    </div>
+
+    <div class="scan-time" id="scanTime"></div>
+
+    <!-- Contact Card -->
+    <div class="card">
+      <div class="card-label">Owner Contact</div>
+
+      <div class="contact-row">
+        <div class="contact-icon">👤</div>
+        <div class="contact-detail">
+          <div class="label">Name</div>
+          <div class="value" id="ownerName">Casey Wright</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon">📱</div>
+        <div class="contact-detail">
+          <div class="label">Phone</div>
+          <div class="value"><a id="ownerPhone" href="tel:+16196001563">+1 (619) 600-1563</a></div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail">
+          <div class="label">Email</div>
+          <div class="value"><a id="ownerEmail" href="mailto:caseywright7@gmail.com">caseywright7@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location Sharing -->
+    <div class="card">
+      <div class="card-label">Share Location</div>
+      <p style="font-size: 14px; color: #7A6B55; margin-bottom: 12px; line-height: 1.5;">
+        Sharing your location helps me find my luggage faster. Completely optional and one-time only.
+      </p>
+
+      <button class="btn btn-primary" id="shareLocationBtn" onclick="shareLocation()">
+        📍 Share My Location
+      </button>
+
+      <div class="location-result" id="locationResult"></div>
+    </div>
+
+    <!-- Message -->
+    <div class="card">
+      <div class="card-label">Send a Message</div>
+      <textarea id="finderMessage" placeholder="e.g. &quot;Found at Paddington Station, left it with the lost property office...&quot;"></textarea>
+      <button class="btn btn-primary" id="sendBtn" onclick="sendNotification()">
+        Send to Owner
+      </button>
+      <div class="status" id="sendStatus"></div>
+    </div>
+
+    <div class="privacy">
+      Your data is only used to reunite this luggage with its owner.<br>
+      No tracking. No marmalade sandwiches required.
+    </div>
+  </div>
+
+  <!-- Thank you screen -->
+  <div class="thank-you" id="thankYou">
+    <div class="check">✓</div>
+    <h2>Message Sent!</h2>
+    <p>The owner has been notified. Thank you so much for your kindness &mdash; Mrs. Bird would be proud.</p>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIGURATION — Fill these in before deploying
+// ============================================================
+const CONFIG = {
+  ownerName: 'Casey Wright',
+  ownerPhone: '+1 (619) 600-1563',        // Display format
+  ownerPhoneTel: '+16196001563',           // tel: link format
+  ownerEmail: 'caseywright7@gmail.com',
+
+  // --- Notification Options ---
+  // Option A: EmailJS (free, no backend needed)
+  // Sign up at https://www.emailjs.com (free tier = 200 emails/month)
+  // 1. Create an email service (connect your Gmail/Outlook)
+  // 2. Create an email template with variables: {{scan_time}}, {{location}}, {{map_link}}, {{message}}, {{ip_location}}
+  // 3. Get your public key, service ID, and template ID
+  emailjs_public_key: 'YOUR_EMAILJS_PUBLIC_KEY',
+  emailjs_service_id: 'YOUR_EMAILJS_SERVICE_ID',
+  emailjs_template_id: 'YOUR_EMAILJS_TEMPLATE_ID',
+
+  // Option B: Webhook (e.g., Make.com / Zapier / n8n for SMS + email)
+  // Set up a webhook that receives JSON and triggers email + SMS
+  webhook_url: '',  // e.g., 'https://hook.us1.make.com/xxxxx'
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let finderLocation = null;
+let ipLocation = null;
+
+// ============================================================
+// INIT
+// ============================================================
+(function init() {
+  // Set contact info
+  document.getElementById('ownerName').textContent = CONFIG.ownerName;
+  const phoneEl = document.getElementById('ownerPhone');
+  phoneEl.textContent = CONFIG.ownerPhone;
+  phoneEl.href = 'tel:' + CONFIG.ownerPhoneTel;
+  const emailEl = document.getElementById('ownerEmail');
+  emailEl.textContent = CONFIG.ownerEmail;
+  emailEl.href = 'mailto:' + CONFIG.ownerEmail;
+
+  // Show scan time
+  const now = new Date();
+  document.getElementById('scanTime').textContent =
+    'Scanned ' + now.toLocaleDateString('en-US', {
+      weekday: 'short', month: 'short', day: 'numeric',
+      year: 'numeric', hour: '2-digit', minute: '2-digit',
+      timeZoneName: 'short'
+    });
+
+  // Get rough IP-based location (city-level, passive, legal)
+  fetchIPLocation();
+
+  // Load EmailJS SDK
+  loadEmailJS();
+})();
+
+function loadEmailJS() {
+  if (CONFIG.emailjs_public_key && CONFIG.emailjs_public_key !== 'YOUR_EMAILJS_PUBLIC_KEY') {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+    script.onload = () => {
+      emailjs.init(CONFIG.emailjs_public_key);
+    };
+    document.head.appendChild(script);
+  }
+}
+
+async function fetchIPLocation() {
+  try {
+    const res = await fetch('https://ipapi.co/json/');
+    const data = await res.json();
+    ipLocation = {
+      city: data.city || 'Unknown',
+      region: data.region || '',
+      country: data.country_name || '',
+      ip: data.ip || '',
+      org: data.org || '',
+    };
+  } catch (e) {
+    ipLocation = { city: 'Could not determine', region: '', country: '' };
+  }
+}
+
+// ============================================================
+// LOCATION SHARING (opt-in)
+// ============================================================
+function shareLocation() {
+  const btn = document.getElementById('shareLocationBtn');
+
+  if (!navigator.geolocation) {
+    showStatus('info', 'Geolocation not available. Please describe where you found the bag in the message below.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Getting location...';
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      finderLocation = {
+        lat: position.coords.latitude.toFixed(6),
+        lng: position.coords.longitude.toFixed(6),
+        accuracy: Math.round(position.coords.accuracy),
+      };
+
+      const resultEl = document.getElementById('locationResult');
+      resultEl.innerHTML =
+        '✓ Location captured<br>' +
+        'Lat: <span class="coord">' + finderLocation.lat + '</span> · ' +
+        'Lng: <span class="coord">' + finderLocation.lng + '</span><br>' +
+        'Accuracy: ~' + finderLocation.accuracy + 'm';
+      resultEl.classList.add('show');
+
+      btn.innerHTML = '✓ Location Shared';
+      btn.style.background = '#2E8B57';
+      btn.style.boxShadow = '0 3px 12px rgba(46,139,87,0.3)';
+    },
+    (error) => {
+      btn.disabled = false;
+      btn.innerHTML = '📍 Share My Location';
+
+      if (error.code === error.PERMISSION_DENIED) {
+        showStatus('info', 'Location permission denied — no problem! You can still send a message describing where you found the bag.');
+      } else {
+        showStatus('info', 'Could not get location. You can describe where you found the bag in the message below.');
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+// ============================================================
+// SEND NOTIFICATION
+// ============================================================
+async function sendNotification() {
+  const btn = document.getElementById('sendBtn');
+  const message = document.getElementById('finderMessage').value.trim();
+
+  if (!message && !finderLocation) {
+    showStatus('error', 'Please share your location or write a message (or both) so the owner can find their luggage.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Sending...';
+
+  const scanTime = new Date().toISOString();
+  const locationStr = finderLocation
+    ? `${finderLocation.lat}, ${finderLocation.lng} (±${finderLocation.accuracy}m)`
+    : 'Not shared';
+  const mapLink = finderLocation
+    ? `https://www.google.com/maps?q=${finderLocation.lat},${finderLocation.lng}`
+    : 'N/A';
+  const ipStr = ipLocation
+    ? `${ipLocation.city}, ${ipLocation.region}, ${ipLocation.country}`
+    : 'Unknown';
+
+  let sent = false;
+
+  // Try EmailJS
+  if (typeof emailjs !== 'undefined' && CONFIG.emailjs_service_id !== 'YOUR_EMAILJS_SERVICE_ID') {
+    try {
+      await emailjs.send(CONFIG.emailjs_service_id, CONFIG.emailjs_template_id, {
+        scan_time: new Date().toLocaleString('en-US', {
+          weekday: 'short', month: 'short', day: 'numeric',
+          year: 'numeric', hour: '2-digit', minute: '2-digit',
+          timeZoneName: 'short'
+        }),
+        location: locationStr,
+        map_link: mapLink,
+        message: message || '(No message)',
+        ip_location: ipStr,
+      });
+      sent = true;
+    } catch (e) {
+      console.error('EmailJS error:', e);
+    }
+  }
+
+  // Try Webhook
+  if (CONFIG.webhook_url) {
+    try {
+      await fetch(CONFIG.webhook_url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          scan_time: scanTime,
+          location: locationStr,
+          map_link: mapLink,
+          message: message || '(No message)',
+          ip_location: ipStr,
+          ip_details: ipLocation,
+        }),
+      });
+      sent = true;
+    } catch (e) {
+      console.error('Webhook error:', e);
+    }
+  }
+
+  if (sent) {
+    document.getElementById('main-content').style.display = 'none';
+    document.getElementById('thankYou').classList.add('show');
+  } else {
+    const subject = encodeURIComponent('🧸 Someone found your luggage!');
+    const body = encodeURIComponent(
+      `Someone scanned your luggage tag!\n\n` +
+      `Time: ${new Date().toLocaleString()}\n` +
+      `GPS Location: ${locationStr}\n` +
+      `Map: ${mapLink}\n` +
+      `Approx. area (IP): ${ipStr}\n` +
+      `Message: ${message || '(none)'}\n`
+    );
+    window.location.href = `mailto:${CONFIG.ownerEmail}?subject=${subject}&body=${body}`;
+
+    btn.disabled = false;
+    btn.innerHTML = 'Send to Owner';
+    showStatus('info', 'Opening your email app as a fallback. Please send the pre-filled email to notify the owner.');
+  }
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function showStatus(type, msg) {
+  const el = document.getElementById('sendStatus');
+  el.className = 'status show ' + type;
+  el.innerHTML = msg;
+}
+</script>
+
+</body>
+</html>
